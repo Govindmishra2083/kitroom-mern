@@ -261,10 +261,12 @@ fieldset { padding: 0; border: 0; display: grid; gap: 16px; min-width: 0; }
   .heading:has(button) p, .poster, .select svg { display: none; }
   .heading .primary { font-size: 13px; padding: 0 11px; min-height: 39px; }
   .toolbar { flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
-  .search { flex: 1 0 80%; max-width: none; }
+  /* Reserve the first row for search and the 40px refresh button. */
+  .search { flex: 1 0 calc(100% - 48px); max-width: none; }
   .toolbar > .icon { order: 1; }
   .select, .toolbar > select, .toggle { order: 2; }
   .select, .toolbar > select { flex: 1; min-width: 0; }
+  .select { min-width: 110px; }
   .select select, .toolbar select { padding: 6px; }
   .rows .equipment { grid-template-columns: 66px 1fr auto; gap: 10px; padding-right: 12px; }
   .rows .cardFoot { grid-column: 1/-1; border-top: 1px solid var(--line); padding: 9px 5px 0; }
