@@ -1,8 +1,12 @@
 # Kitroom
 
+[![Kitroom checks](https://github.com/Govindmishra2083/kitroom-mern/actions/workflows/ci.yml/badge.svg)](https://github.com/Govindmishra2083/kitroom-mern/actions/workflows/ci.yml)
+
 Kitroom is an equipment lending desk for a student media club. When two students ask for the same camera, the desk needs to show who has it, when it is due and where it goes on return. Kitroom uses React, Express, Node.js and MongoDB to keep those records together. Each manager has a private inventory.
 
 [Try the demo](#try-it-in-one-minute) · [Run locally](#run-locally) · [API guide](docs/api.md) · [Tests](#verification) · [Code0 log](docs/code0.md)
+
+![Kitroom inventory showing eight items, four available, three on time and one overdue](docs/screenshots/inventory.png)
 
 ## Try it in one minute
 
@@ -14,6 +18,16 @@ The demo uses the same React desk with eight sample items and an in-memory data 
 2. Open **Loans** and search for the borrower. Select **Return** and confirm.
 3. Open **History** to see the borrower and return date.
 4. Go back to **Inventory**. Select **Overdue** to see a late tripod, or open an item's name to edit its details.
+
+<details>
+<summary>See checkout and active loans on a phone</summary>
+
+<p>
+  <img src="docs/screenshots/checkout.png" width="310" alt="Checkout form for a mirrorless camera with borrower, due date and accessories">
+  <img src="docs/screenshots/loans.png" width="310" alt="Mobile list of four active loans with an overdue tripod first">
+</p>
+
+</details>
 
 ## What the full app does
 
