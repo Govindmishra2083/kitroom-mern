@@ -4,20 +4,20 @@
 
 Kitroom is an equipment lending desk for a student media club. When two students ask for the same camera, the desk needs to show who has it, when it is due and where it goes on return. Kitroom uses React, Express, Node.js and MongoDB to keep those records together. Each manager has a private inventory.
 
-[Try the demo](#try-it-in-one-minute) · [Run locally](#run-locally) · [API guide](docs/api.md) · [Tests](#verification) · [Code0 log](docs/code0.md)
+**[Launch the interactive demo](https://govindmishra2083.github.io/kitroom-mern/)** · [Run locally](#run-locally) · [API guide](docs/api.md) · [Tests](#verification) · [Code0 log](docs/code0.md)
 
 ![Kitroom inventory showing eight items, four available, three on time and one overdue](docs/screenshots/inventory.png)
 
 ## Try it in one minute
 
-Open [Kitroom-demo.html](Kitroom-demo.html) on GitHub, choose **Download raw file** and open the saved HTML file in a browser. If you cloned the repo, open the file directly. No install or account is needed.
-
-The demo uses the same React desk with eight sample items and an in-memory data source. It works offline and resets on reload. Use the full app below to test accounts and MongoDB persistence.
+Open the [live demo](https://govindmishra2083.github.io/kitroom-mern/). It uses the same React desk with eight sample items and an in-memory data source. Changes stay in your tab and reset on reload. Use the full app below to test accounts and MongoDB persistence.
 
 1. Find **KR-001**. Select **Check out**, enter a borrower, pick a date and confirm.
 2. Open **Loans** and search for the borrower. Select **Return** and confirm.
 3. Open **History** to see the borrower and return date.
 4. Go back to **Inventory**. Select **Overdue** to see a late tripod, or open an item's name to edit its details.
+
+For an offline copy, open [Kitroom-demo.html](Kitroom-demo.html) on GitHub, choose **Download raw file** and open the saved file in a browser.
 
 <details>
 <summary>See checkout and active loans on a phone</summary>
