@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
 import { Asset } from './models.js';
 import { requireManager } from './auth.js';
 import { parse, Problem } from './errors.js';
@@ -9,6 +10,8 @@ import { HISTORY_LIMIT, today } from '../shared/desk.js';
 const missing = () => new Problem(404, 'Equipment not found.');
 const scope = req => ({ owner: req.manager._id, _id: req.params.id });
 const changed = 'This item has changed. Refresh and try again.';
+const loanKey = z.uuidv4();
+const returnBody = z.strictObject({});
 
 async function checkMatch(req, result, message = changed) {
   if (result) return result;
@@ -67,8 +70,9 @@ assets.post('/:id/loans', async (req, res) => {
 });
 
 assets.post('/:id/loans/:loanId/return', async (req, res) => {
-  const { loanId } = req.params;
-  if (!/^[0-9a-f-]{36}$/i.test(loanId)) throw new Problem(400, 'Invalid loan ID.');
+  const loanId = req.params.loanId.toLowerCase();
+  if (!loanKey.safeParse(loanId).success) throw new Problem(400, 'Invalid loan ID.');
+  parse(returnBody, req.body);
   // A single pipeline stage reads the stored loan before clearing it. A late
   // retry can never close a different loan, even for the same borrower.
   const updated = await Asset.findOneAndUpdate(

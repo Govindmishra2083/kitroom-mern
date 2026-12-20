@@ -30,7 +30,9 @@ Use the returned `id` and `revision` when opening the loan. Choose today or a la
 { "borrower": "Lee", "dueDate": "2030-12-20", "note": "Includes charger", "revision": 0 }
 ```
 
-The updated item contains `loan.loanId`. Send that ID in the return URL. The server copies the stored loan, records the return time and clears the active slot in one MongoDB operation. The response includes the new revision. Always read the latest revision before sending another edit.
+The updated item contains `loan.loanId`, a UUID v4. Send that ID in the return URL with an empty JSON object `{}`. The API rejects extra fields before writing. The server copies the stored loan, records the return time and clears the active slot in one MongoDB operation. The response includes the new revision. Always read the latest revision before sending another edit.
+
+If the response goes missing, retry the same return URL. While the loan ID is in the 25 most recent returns, a retry returns the current item with status 200 and leaves any newer loan open. An older ID that has dropped out of history produces a 409. A malformed ID produces a 400.
 
 ## Errors
 

@@ -93,6 +93,13 @@ it('handles missing headers, malformed JSON, invalid ids and unknown routes', as
   await request(app).get(base).expect(401);
 });
 
+it('rejects oversized JSON before creating equipment', async () => {
+  const response = await write(desk, 'post', base, { ...camera, name: 'x'.repeat(13 * 1024) })
+    .expect(413).expect('Content-Type', /json/);
+  assert.equal(response.body.error.message, 'Request too large.');
+  assert.equal(await Asset.countDocuments(), 0);
+});
+
 it('supports create, edit and delete with a revision check', async () => {
   const { body: item } = await create(desk).expect(201);
   const url = pathOf(item);
@@ -177,13 +184,35 @@ it('archives one copy when a return is submitted twice at once', async () => {
   assert.ok(saved.history[0].returnedAt);
 });
 
+it('distinguishes a malformed loan ID from an unknown loan', async () => {
+  const item = (await create(desk)).body;
+  await close(desk, item, '-'.repeat(36)).expect(400);
+  await close(desk, item, randomUUID()).expect(409);
+});
+
+it('rejects client-supplied return details without closing the loan', async () => {
+  const item = (await create(desk)).body;
+  const active = (await checkout(desk, item).expect(200)).body;
+  const url = pathOf(active) + '/loans/' + active.loan.loanId + '/return';
+  const forged = { returnedAt: '2000-01-01T00:00:00Z', borrower: 'Other borrower' };
+  await write(desk, 'post', url, forged).expect(400);
+  assert.deepEqual((await desk.get(pathOf(item))).body, active);
+  const { body } = await close(desk, active).expect(200);
+  assert.equal(body.history[0].borrower, active.loan.borrower);
+  assert.notEqual(body.history[0].returnedAt, forged.returnedAt);
+});
+
 it('keeps only the newest returns in reverse chronological order', async () => {
   let item = (await create(desk)).body;
+  let oldest;
   for (let i = 0; i < HISTORY_LIMIT + 2; i++) {
     const active = (await checkout(desk, item, 'Member ' + i).expect(200)).body;
+    oldest ??= active;
     item = (await close(desk, active).expect(200)).body;
   }
   assert.equal(item.history.length, HISTORY_LIMIT);
   assert.equal(item.history[0].borrower, 'Member ' + (HISTORY_LIMIT + 1));
   assert.equal(item.history.at(-1).borrower, 'Member 2');
+  await close(desk, oldest).expect(409);
+  assert.deepEqual((await desk.get(pathOf(item))).body, item);
 });
